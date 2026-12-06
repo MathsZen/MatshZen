@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #08051f;
+  --bg-secondary: #16083d;
+  --card-start: #321078;
+  --card-end: #16083d;
+  --neon-purple: #9b35ff;
+  --lavender: #c084fc;
+  --text-main: #ffffff;
+  --text-secondary: #d5c5f5;
+  --gold: #ffd95c;
+  --danger: #ff6b8b;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-math {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.glass-card {
+  background: linear-gradient(
+    155deg,
+    rgba(50, 16, 120, 0.78),
+    rgba(22, 8, 61, 0.9)
+  );
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(155, 53, 255, 0.42);
+  box-shadow:
+    0 12px 32px rgba(8, 5, 31, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@keyframes loadingSlide {
+  from {
+    transform: translateX(-25%);
+  }
+  to {
+    transform: translateX(105%);
+  }
+}
+
+@keyframes profTalkBounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(155, 53, 255, 0.85);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(155, 53, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(155, 53, 255, 0);
+  }
+}
+
+.animate-loading-slide {
+  animation: loadingSlide 1s ease-in-out infinite alternate;
+}
+
+.animate-prof-bounce {
+  animation: profTalkBounce 0.45s ease-in-out infinite alternate;
+}
+
+.animate-mic-ring {
+  animation: pulseRing 1.2s infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-loading-slide,
+  .animate-prof-bounce,
+  .animate-mic-ring {
+    animation: none !important;
+  }
+}

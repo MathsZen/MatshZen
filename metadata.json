@@ -1,0 +1,6 @@
+{
+  "name": "MathZen — Math ab hoga bilkul Easy!",
+  "description": "Interactive Mathematics Learning App with Virtual Maths Professor, 3D Shapes, Solver & Formulas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
